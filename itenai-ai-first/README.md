@@ -34,6 +34,15 @@ uvicorn app.main:app --port 8001 --env-file .env
 
 Відкрити **http://127.0.0.1:8000/**. Не відкривайте `static/index.html` як файл: API проєктів і заявки працюють через Python-сервер.
 
+## Розгортання в CloudForge
+
+Підключіть репозиторій GitHub до проєкту в CloudForge та виберіть гілку `main`. CloudForge встановить залежності з кореневого `requirements.txt` і візьме команду запуску з `Procfile`.
+
+- У змінних середовища проєкту задайте `OPENAI_API_KEY`. За потреби додайте `OPENAI_MODEL` і змінні SMTP з кореневого `.env.example`.
+- У полі **Health path** задайте `/api/health`.
+- У полі **Persistent path** задайте `itenai-ai-first/data`, щоб SQLite зберігала заявки між релізами. Залиште `DATABASE_PATH` незаданою, щоб застосунок використовував цей каталог.
+- Запустіть деплой і перевірте чат на сторінці сайту.
+
 ## Структура
 ```text
 app/

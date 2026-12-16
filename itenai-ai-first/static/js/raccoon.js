@@ -9,7 +9,13 @@
 
   const avatar = widget.querySelector('.itenai-raccoon__avatar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const chat = document.querySelector('.itenai-raccoon-chat');
   let clickTimer;
+
+  widget.setAttribute('aria-haspopup', 'dialog');
+  widget.setAttribute('aria-controls', 'itenai-raccoon-chat');
+  widget.setAttribute('aria-expanded', 'false');
+  if (chat) chat.id = 'itenai-raccoon-chat';
 
   widget.addEventListener('click', event => {
     event.preventDefault();
@@ -26,7 +32,6 @@
     else widget.dispatchEvent(new CustomEvent('itenai:raccoon-click', { bubbles: true }));
   });
 
-  const chat = document.querySelector('.itenai-raccoon-chat');
   const chatMessages = chat?.querySelector('.itenai-raccoon-chat__messages');
   const chatActions = chat?.querySelector('.itenai-raccoon-chat__actions');
   const chatForm = chat?.querySelector('.itenai-raccoon-chat__form');
@@ -208,6 +213,7 @@
   function openChat() {
     if (!chat) return;
     chat.hidden = false;
+    widget.setAttribute('aria-expanded', 'true');
     if (!chatInitialized) resetChat();
     requestAnimationFrame(() => chatInput?.focus());
   }
@@ -215,6 +221,7 @@
   function closeChat() {
     if (!chat) return;
     chat.hidden = true;
+    widget.setAttribute('aria-expanded', 'false');
     resetChat();
     widget.focus();
   }
@@ -246,7 +253,7 @@
     window.setTimeout(askNextStep, 180);
   });
 
-  import('./raccoon-rig.js?v=chat-back-menu')
+  import('./raccoon-rig.js?v=raccoon-chat-click-v2')
     .then(({ mountRaccoonRig }) => mountRaccoonRig(widget, {
       motion: () => widget.dataset.motion === 'always' || !reducedMotion.matches,
     }))

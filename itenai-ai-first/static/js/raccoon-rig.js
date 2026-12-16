@@ -146,7 +146,7 @@ export function mountRaccoonRig(widget, { motion }) {
       stage.append(canvas);
       stage.classList.add('itenai-raccoon__float--rendered');
     }
-  }).catch(() => {});
+  }).catch(error => console.warn('Raccoon animation images could not be rendered:', error));
 
   function location(x, y) {
     const rect = stage.getBoundingClientRect();
@@ -251,6 +251,7 @@ export function mountRaccoonRig(widget, { motion }) {
     }
   }, { capture: true });
   document.addEventListener('visibilitychange', update);
-  reduced.addEventListener('change', update);
+  if (reduced.addEventListener) reduced.addEventListener('change', update);
+  else reduced.addListener?.(update);
   update();
 }

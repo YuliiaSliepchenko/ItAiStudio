@@ -33,6 +33,45 @@ class ChatRequest(BaseModel):
     messages: list[ChatMessage] = Field(min_length=1, max_length=11)
 
 
+def local_answer(chat: ChatRequest) -> str:
+    question = chat.messages[-1].content.lower()
+    faq = KNOWLEDGE.get("faq", [])
+    normalized = question.translate(str.maketrans({
+        "’": "'",
+        "‘": "'",
+        "ʼ": "'",
+    }))
+
+    for item in faq:
+        answer = item.get("answer")
+        faq_question = str(item.get("question", "")).lower()
+        if not answer:
+            continue
+        words = [
+            word for word in faq_question.translate(str.maketrans({
+                "’": "'",
+                "‘": "'",
+                "ʼ": "'",
+            })).split()
+            if len(word.strip(".,!?;:\"()")) >= 4
+        ]
+        matches = sum(
+            1
+            for word in words
+            if word.strip(".,!?;:\"()") in normalized
+        )
+        if matches >= 2:
+            return str(answer)
+
+    if any(word in normalized for word in ("ціна", "коштує", "вартість", "бюджет")):
+        return "Вартість залежить від обсягу процесу, інтеграцій і термінів. Для реальної оцінки потрібні задача та очікуваний результат; натисніть «Зв’язатись з менеджером», щоб узгодити формат."
+    if any(word in normalized for word in ("термін", "довго", "дедлайн", "місяц")):
+        return "Термін визначається складністю MVP та кількістю інтеграцій. Зазвичай спершу фіксуємо найкоротший робочий сценарій і критерій запуску. Натисніть «Зв’язатись з менеджером», щоб оцінити ваш проєкт."
+    if any(word in normalized for word in ("контакт", "дзвон", "менеджер", "телефон")):
+        return "Для контакту натисніть «Зв’язатись з менеджером» у цьому чаті. Можна залишити ім’я та номер для передзвонення."
+    return "Можу допомогти з AI-агентами, вебплатформами, SaaS, MVP та автоматизацією. Коротко опишіть процес або задачу, яку хочете покращити, або натисніть «Заповнити короткий бриф»."
+
+
 def answer_chat(chat: ChatRequest, api_key: str) -> str:
     request = UpstreamRequest(
         "https://api.openai.com/v1/responses",

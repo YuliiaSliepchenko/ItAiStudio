@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .data import PROJECTS
-from .sales_chat import ChatRequest, answer_chat
+from .sales_chat import ChatRequest, answer_chat, local_answer
 
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "static"
@@ -104,7 +104,7 @@ def sales_chat(chat: ChatRequest, request: Request):
         raise HTTPException(422, "Додайте повідомлення користувача")
     api_key = os.getenv("OPENAI_API_KEY", "").strip()
     if not api_key:
-        raise HTTPException(503, "AI-помічник поки недоступний")
+        return {"reply": local_answer(chat)}
     client = request.client.host if request.client else "unknown"
     now = time.monotonic()
     with _lock:

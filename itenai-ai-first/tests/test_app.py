@@ -24,3 +24,11 @@ def test_callback_accepts_phone():
     response = client.post('/api/callback', json={'name': 'Тест', 'phone': '+380 50 123 45 67', 'details': 'AI-agent MVP'})
     assert response.status_code == 201
     assert response.json()['ok'] is True
+
+def test_chat_works_without_openai_key(monkeypatch):
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    response = client.post('/api/chat', json={
+        'messages': [{'role': 'user', 'content': 'Що можна автоматизувати в моєму бізнесі?'}],
+    })
+    assert response.status_code == 200
+    assert 'автоматиз' in response.json()['reply'].lower()

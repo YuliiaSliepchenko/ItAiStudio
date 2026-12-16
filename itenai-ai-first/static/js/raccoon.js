@@ -1,5 +1,3 @@
-import { mountRaccoonRig } from './raccoon-rig.js?v=ear-squint';
-
 (() => {
   'use strict';
   const widget = document.querySelector('.itenai-raccoon');
@@ -11,7 +9,6 @@ import { mountRaccoonRig } from './raccoon-rig.js?v=ear-squint';
 
   const avatar = widget.querySelector('.itenai-raccoon__avatar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  mountRaccoonRig(widget, { motion: () => widget.dataset.motion === 'always' || !reducedMotion.matches });
   let clickTimer;
 
   widget.addEventListener('click', event => {
@@ -134,9 +131,10 @@ import { mountRaccoonRig } from './raccoon-rig.js?v=ear-squint';
     addChatMessage('Залиште номер і підтвердьте згоду на передачу заявки менеджеру.', 'bot');
     const form = document.createElement('form');
     form.className = 'itenai-raccoon-chat__callback';
-    form.innerHTML = '<label>Ваше ім’я<input name="name" maxlength="100" autocomplete="name" placeholder="Як до вас звертатись?"></label><label>Номер телефону<input name="phone" maxlength="30" autocomplete="tel" inputmode="tel" required placeholder="+380..."></label><label class="itenai-raccoon-chat__consent"><input name="consent" type="checkbox" required>Погоджуюся на передачу заявки менеджеру ITENAI</label><button type="submit">Передзвоніть мені</button>';
+    form.innerHTML = '<label>Ваше ім’я<input name="name" maxlength="100" autocomplete="name" placeholder="Як до вас звертатись?"></label><label>Номер телефону<input name="phone" maxlength="30" autocomplete="tel" inputmode="tel" required placeholder="+380..."></label><label class="itenai-raccoon-chat__consent"><input name="consent" type="checkbox" required>Погоджуюся на передачу заявки менеджеру ITENAI</label><button type="submit">Передзвоніть мені</button><button class="itenai-raccoon-chat__callback-back" type="button">Назад до меню</button>';
     chatActions.replaceChildren(form);
     form.querySelector('input[name="phone"]').focus();
+    form.querySelector('.itenai-raccoon-chat__callback-back').addEventListener('click', resetChat);
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const { name, phone } = Object.fromEntries(new FormData(form));
@@ -217,6 +215,7 @@ import { mountRaccoonRig } from './raccoon-rig.js?v=ear-squint';
   function closeChat() {
     if (!chat) return;
     chat.hidden = true;
+    resetChat();
     widget.focus();
   }
 
@@ -247,4 +246,9 @@ import { mountRaccoonRig } from './raccoon-rig.js?v=ear-squint';
     window.setTimeout(askNextStep, 180);
   });
 
+  import('./raccoon-rig.js?v=chat-back-menu')
+    .then(({ mountRaccoonRig }) => mountRaccoonRig(widget, {
+      motion: () => widget.dataset.motion === 'always' || !reducedMotion.matches,
+    }))
+    .catch(error => console.warn('Raccoon animation could not start:', error));
 })();

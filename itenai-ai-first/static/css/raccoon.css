@@ -33,6 +33,7 @@ canvas.itenai-raccoon__avatar{position:absolute;inset:0}
 .itenai-raccoon-chat__callback label{display:flex;flex-direction:column;gap:5px;margin-bottom:9px;font-size:11px;color:#cdd0e6}
 .itenai-raccoon-chat__callback input{width:100%;border:1px solid rgba(158,147,231,.25);border-radius:8px;padding:10px;background:#111735;color:#fff}
 .itenai-raccoon-chat__callback button{width:100%;border:0;border-radius:8px;padding:10px;background:linear-gradient(105deg,#8ff4f8,#b9adff,#db8ee8);color:#080c20;font-weight:800}
+.itenai-raccoon-chat__callback-back{margin-top:8px;border:1px solid rgba(158,147,231,.28)!important;background:rgba(255,255,255,.04)!important;color:#dcefff!important}
 .itenai-raccoon-chat__sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:760px){.itenai-raccoon-chat{left:8px;right:8px;bottom:178px;width:auto;height:min(520px,calc(100vh - 188px));border-radius:16px}}
 .itenai-raccoon-chat__callback .itenai-raccoon-chat__consent{flex-direction:row;align-items:flex-start;gap:8px}

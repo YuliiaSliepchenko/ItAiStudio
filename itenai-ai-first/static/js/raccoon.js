@@ -37,6 +37,7 @@
   const chatForm = chat?.querySelector('.itenai-raccoon-chat__form');
   const chatInput = chat?.querySelector('#itenaiChatInput');
   const chatClose = chat?.querySelector('.itenai-raccoon-chat__close');
+  const chatBack = chat?.querySelector('.itenai-raccoon-chat__back');
   const answers = { type: '', goal: '', timeline: '', budget: '' };
   const history = [];
   let guided = false;
@@ -227,6 +228,10 @@
   }
 
   chatClose?.addEventListener('click', closeChat);
+  chatBack?.addEventListener('click', () => {
+    resetChat();
+    requestAnimationFrame(() => chatInput?.focus());
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && chat && !chat.hidden) closeChat();
   });

@@ -7,16 +7,21 @@
 canvas.itenai-raccoon__avatar{position:absolute;inset:0}
 .itenai-raccoon__float--rendered>img{visibility:hidden}
 .itenai-raccoon.is-click .itenai-raccoon__float{animation:itenai-raccoon-click .58s ease-out}
+.itenai-raccoon__float:not(.itenai-raccoon__float--rendered){animation:itenai-raccoon-float 4.6s ease-in-out infinite}
 @keyframes itenai-raccoon-click{0%,100%{scale:1}45%{scale:.97}}
+@keyframes itenai-raccoon-float{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-8px) rotate(.8deg)}}
 @media(max-width:900px){.itenai-raccoon{width:calc(var(--raccoon-tablet-size) + 16px)}.itenai-raccoon__float,.itenai-raccoon__avatar{width:var(--raccoon-tablet-size);height:calc(var(--raccoon-tablet-size) * 1199 / 1312)}}
 @media(max-width:600px){.itenai-raccoon{right:8px;bottom:8px;width:calc(var(--raccoon-mobile-size) + 12px);gap:5px}.itenai-raccoon__float,.itenai-raccoon__avatar{width:var(--raccoon-mobile-size);height:calc(var(--raccoon-mobile-size) * 1199 / 1312)}.itenai-raccoon__bubble{max-width:190px;padding:7px 9px;border-radius:12px;font-size:10px;white-space:normal}.itenai-raccoon__bubble:after{right:22px}}
 @media(prefers-reduced-motion:reduce){.itenai-raccoon:not([data-motion="always"]).is-click .itenai-raccoon__float{animation:none}.itenai-raccoon__bubble{transition:none}}
+@media(prefers-reduced-motion:reduce){.itenai-raccoon__float:not(.itenai-raccoon__float--rendered){animation:none}}
 
 .itenai-raccoon-chat{position:fixed;right:215px;bottom:16px;z-index:1001;width:min(380px,calc(100vw - 440px));height:min(560px,calc(100vh - 32px));display:flex;flex-direction:column;border:1px solid rgba(158,120,238,.48);border-radius:20px;background:rgba(8,13,35,.97);box-shadow:0 24px 80px rgba(3,5,18,.58),0 0 34px rgba(138,82,228,.16);backdrop-filter:blur(18px);overflow:hidden;color:#fff;font:13px/1.45 "Manrope",system-ui,sans-serif}
 .itenai-raccoon-chat[hidden]{display:none}
 .itenai-raccoon-chat__header{height:76px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(158,147,231,.16);background:rgba(19,24,52,.72)}
 .itenai-raccoon-chat__header>div{display:flex;align-items:center;gap:10px}.itenai-raccoon-chat__header p{margin:0;font-weight:800}.itenai-raccoon-chat__header div div span{display:block;margin-top:2px;color:#aeb3ce;font-size:11px}
 .itenai-raccoon-chat__status{width:9px;height:9px;border-radius:50%;background:#70edbc;box-shadow:0 0 14px #70edbc}
+.itenai-raccoon-chat__header-actions{display:flex;align-items:center;gap:8px}
+.itenai-raccoon-chat__back{min-height:36px;border:1px solid rgba(158,147,231,.22);border-radius:999px;padding:8px 11px;background:rgba(255,255,255,.04);color:#dcefff;font-size:11px;white-space:nowrap}
 .itenai-raccoon-chat__close{width:36px;height:36px;border:1px solid rgba(158,147,231,.22);border-radius:50%;background:rgba(255,255,255,.04);color:#fff;font-size:24px;line-height:1}
 .itenai-raccoon-chat__messages{flex:1;overflow-y:auto;padding:16px;scrollbar-width:thin;scrollbar-color:#5a4d8a transparent}
 .itenai-raccoon-chat__message{max-width:86%;margin:0 0 10px;padding:10px 12px;border-radius:13px;overflow-wrap:anywhere}

@@ -16,8 +16,8 @@
   <script src="/static/js/stars.js" defer></script>
   <script src="/static/js/main.js?v=background-music" defer></script>
   <script src="/static/js/background-music.js?v=volume-8" defer></script>
-  <link rel="stylesheet" href="/static/css/raccoon.css?v=raccoon-chat-click-v2" />
-  <script type="module" src="/static/js/raccoon.js?v=raccoon-chat-click-v2"></script>
+  <link rel="stylesheet" href="/static/css/raccoon.css?v=raccoon-menu-animation-v3" />
+  <script type="module" src="/static/js/raccoon.js?v=raccoon-menu-animation-v3"></script>
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -69,11 +69,14 @@
       <div>
         <span class="itenai-raccoon-chat__status"></span>
         <div>
-          <p>ITENAI AI-помічник</p>
+          <p id="itenaiChatTitle">ITENAI AI-помічник</p>
           <span>Відповіді AI на ваші запитання</span>
         </div>
       </div>
-      <button class="itenai-raccoon-chat__close" type="button" aria-label="Закрити чат">×</button>
+      <div class="itenai-raccoon-chat__header-actions">
+        <button class="itenai-raccoon-chat__back" type="button" aria-label="Повернутись до головного меню">Головне меню</button>
+        <button class="itenai-raccoon-chat__close" type="button" aria-label="Закрити чат">×</button>
+      </div>
     </header>
     <div class="itenai-raccoon-chat__messages" aria-live="polite"></div>
     <div class="itenai-raccoon-chat__actions" aria-label="Швидкі відповіді"></div>

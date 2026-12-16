@@ -3,9 +3,8 @@
   const widget = document.querySelector('.itenai-raccoon');
   if (!widget) return;
   const requestedMotion = new URLSearchParams(window.location.search).get('raccoon-motion');
-  const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname);
-  if (requestedMotion === 'auto') widget.dataset.motion = 'auto';
-  else if (requestedMotion === 'always' || localPreview) widget.dataset.motion = 'always';
+  // Animate everywhere by default; ?raccoon-motion=auto respects the OS reduced-motion setting.
+  widget.dataset.motion = requestedMotion === 'auto' ? 'auto' : 'always';
 
   const avatar = widget.querySelector('.itenai-raccoon__avatar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

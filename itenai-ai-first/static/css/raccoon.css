@@ -13,7 +13,7 @@ canvas.itenai-raccoon__avatar{position:absolute;inset:0}
 @media(max-width:900px){.itenai-raccoon{width:calc(var(--raccoon-tablet-size) + 16px)}.itenai-raccoon__float,.itenai-raccoon__avatar{width:var(--raccoon-tablet-size);height:calc(var(--raccoon-tablet-size) * 1199 / 1312)}}
 @media(max-width:600px){.itenai-raccoon{right:8px;bottom:8px;width:calc(var(--raccoon-mobile-size) + 12px);gap:5px}.itenai-raccoon__float,.itenai-raccoon__avatar{width:var(--raccoon-mobile-size);height:calc(var(--raccoon-mobile-size) * 1199 / 1312)}.itenai-raccoon__bubble{max-width:190px;padding:7px 9px;border-radius:12px;font-size:10px;white-space:normal}.itenai-raccoon__bubble:after{right:22px}}
 @media(prefers-reduced-motion:reduce){.itenai-raccoon:not([data-motion="always"]).is-click .itenai-raccoon__float{animation:none}.itenai-raccoon__bubble{transition:none}}
-@media(prefers-reduced-motion:reduce){.itenai-raccoon__float:not(.itenai-raccoon__float--rendered){animation:none}}
+@media(prefers-reduced-motion:reduce){.itenai-raccoon:not([data-motion="always"]) .itenai-raccoon__float:not(.itenai-raccoon__float--rendered){animation:none}}
 
 .itenai-raccoon-chat{position:fixed;right:215px;bottom:16px;z-index:1001;width:min(380px,calc(100vw - 440px));height:min(560px,calc(100vh - 32px));display:flex;flex-direction:column;border:1px solid rgba(158,120,238,.48);border-radius:20px;background:rgba(8,13,35,.97);box-shadow:0 24px 80px rgba(3,5,18,.58),0 0 34px rgba(138,82,228,.16);backdrop-filter:blur(18px);overflow:hidden;color:#fff;font:13px/1.45 "Manrope",system-ui,sans-serif}
 .itenai-raccoon-chat[hidden]{display:none}
